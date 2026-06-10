@@ -1,0 +1,18 @@
+site_name: Sistema de Biblioteca
+site_description: Documentação completa do sistema de biblioteca
+theme:
+  name: material
+  language: pt
+  features:
+    - navigation.tabs
+    - navigation.sections
+nav:
+  - Início: index.md
+  - Instalação: instalacao.md
+  - Configuração: configuracao.md
+  - API:
+      - Livros: api/livros.md
+      - Usuários: api/usuarios.md
+      - Empréstimos: api/emprestimos.md
+  - Tutoriais: tutoriais/uso-basico.md
+  - FAQ: faq.md
