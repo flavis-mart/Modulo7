@@ -1,0 +1,8 @@
+site_name: Estudo de caso
+
+theme:
+  name: material
+
+nav:
+  - Início: index.md
+  - Estudo de Caso: estudo-de-caso.md
