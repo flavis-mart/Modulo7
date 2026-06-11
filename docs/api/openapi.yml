@@ -1,0 +1,231 @@
+openapi: 3.0.0
+info:
+  title: API EduManager
+  description: API REST para gerenciamento de alunos, turmas e notas
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:5000/api
+    description: Servidor local de desenvolvimento
+
+tags:
+  - name: Alunos
+  - name: Turmas
+  - name: Notas
+
+paths:
+
+  /alunos:
+    get:
+      tags: [Alunos]
+      summary: Lista todos os alunos
+      responses:
+        '200':
+          description: Lista retornada com sucesso
+          content:
+            application/json:
+              example:
+                - id: 1
+                  nome: "Maria Oliveira"
+                  email: "maria@escola.com"
+                  matricula: "2026001"
+                  turma_id: 1
+
+    post:
+      tags: [Alunos]
+      summary: Cadastra um novo aluno
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              nome: "Ana Costa"
+              email: "ana@escola.com"
+              turma_id: 1
+      responses:
+        '201':
+          description: Aluno cadastrado com sucesso
+          content:
+            application/json:
+              example:
+                id: 3
+                nome: "Ana Costa"
+                email: "ana@escola.com"
+                matricula: "2026003"
+                turma_id: 1
+        '400':
+          description: Dados inválidos
+          content:
+            application/json:
+              example:
+                erro: "E-mail já cadastrado no sistema"
+
+  /alunos/{id}:
+    get:
+      tags: [Alunos]
+      summary: Busca um aluno pelo ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Aluno encontrado
+          content:
+            application/json:
+              example:
+                id: 1
+                nome: "Maria Oliveira"
+                email: "maria@escola.com"
+                matricula: "2026001"
+                turma_id: 1
+        '404':
+          description: Aluno não encontrado
+          content:
+            application/json:
+              example:
+                erro: "Aluno não encontrado"
+
+    put:
+      tags: [Alunos]
+      summary: Atualiza dados de um aluno
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              nome: "Maria Oliveira Silva"
+              email: "maria.silva@escola.com"
+      responses:
+        '200':
+          description: Aluno atualizado com sucesso
+          content:
+            application/json:
+              example:
+                id: 1
+                nome: "Maria Oliveira Silva"
+                email: "maria.silva@escola.com"
+                matricula: "2026001"
+                turma_id: 1
+        '404':
+          description: Aluno não encontrado
+
+    delete:
+      tags: [Alunos]
+      summary: Remove um aluno
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Aluno removido com sucesso
+        '404':
+          description: Aluno não encontrado
+
+  /turmas:
+    get:
+      tags: [Turmas]
+      summary: Lista todas as turmas
+      responses:
+        '200':
+          description: Lista retornada com sucesso
+          content:
+            application/json:
+              example:
+                - id: 1
+                  nome: "3º Ano A"
+                  ano: 2026
+                  professor: "Prof. Carlos Lima"
+                  total_alunos: 30
+
+    post:
+      tags: [Turmas]
+      summary: Cria uma nova turma
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              nome: "3º Ano C"
+              ano: 2026
+              professor: "Prof. André Rocha"
+      responses:
+        '201':
+          description: Turma criada com sucesso
+          content:
+            application/json:
+              example:
+                id: 3
+                nome: "3º Ano C"
+                ano: 2026
+                professor: "Prof. André Rocha"
+                total_alunos: 0
+
+  /notas:
+    post:
+      tags: [Notas]
+      summary: Registra uma nota para um aluno
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              aluno_id: 1
+              disciplina: "Matemática"
+              valor: 8.5
+              bimestre: 1
+      responses:
+        '201':
+          description: Nota registrada com sucesso
+          content:
+            application/json:
+              example:
+                id: 1
+                aluno_id: 1
+                disciplina: "Matemática"
+                valor: 8.5
+                bimestre: 1
+        '400':
+          description: Nota inválida
+          content:
+            application/json:
+              example:
+                erro: "O valor da nota deve estar entre 0 e 10"
+
+  /notas/aluno/{aluno_id}:
+    get:
+      tags: [Notas]
+      summary: Lista todas as notas de um aluno
+      parameters:
+        - name: aluno_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Notas retornadas com sucesso
+          content:
+            application/json:
+              example:
+                - id: 1
+                  disciplina: "Matemática"
+                  valor: 8.5
+                  bimestre: 1
+                - id: 2
+                  disciplina: "Português"
+                  valor: 9.0
+                  bimestre: 1
+        '404':
+          description: Aluno não encontrado

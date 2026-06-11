@@ -1,0 +1,9 @@
+site_name: API Escola — Documentação
+theme:
+  name: material
+  language: pt
+nav:
+  - Início: index.md
+  - API Interativa:
+      - Swagger UI: api/swagger-ui/index.html
+      - OpenAPI (YAML): api/openapi.yaml
